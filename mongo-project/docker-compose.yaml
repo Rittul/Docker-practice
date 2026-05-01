@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./backend
+    container_name: back_cont
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - database
+    networks:
+      - my-net
+    
+  frontend:
+    build: ./frontend
+    container_name: front_cont
+    ports:
+      - "5173:5173"
+    depends_on:
+      - database
+    networks:
+      - my-net
+
+  database:
+    image: mongo
+    container_name: mongo_cont
+    ports:
+      - "27017:27017"
+    volumes:
+      - myvol:/data/db
+    networks:
+      - my-net
+
+networks:
+  my-net:
+
+volumes:
+  myvol:
